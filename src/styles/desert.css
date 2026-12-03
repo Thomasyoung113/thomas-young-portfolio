@@ -1203,3 +1203,22 @@ body.is-pointer.is-grab #gl { cursor: grab; }
 .sound-btn[aria-pressed="true"] .sound-dot {
   background: #c4532f;
 }
+
+@media (max-width: 520px) {
+  .hud-nav {
+    gap: 2px;
+  }
+  .hud-nav > * {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .sound-btn .sound-label {
+    display: none;
+  }
+  .sound-btn {
+    min-width: 40px;
+    justify-content: center;
+    padding: 0 8px;
+  }
+}

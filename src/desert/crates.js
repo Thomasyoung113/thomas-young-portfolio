@@ -389,14 +389,17 @@ export function createCrates({ layout, baseHeight, covers, thumbs = {} }) {
     crates[key] = crate;
 
     // lean angles from front to back, the back one nearly upright against the crate;
-    // bottoms computed so every top rests on its neighbour
+    // computed dynamically for ANY n >= 1 so records never produce NaN or overflow the crate
     const n = byGroup(key).length;
-    // seven records need their own spread, so the front one still sits inside the crate
-    const leans = n === 7 ? [0.37, 0.31, 0.26, 0.215, 0.175, 0.135, 0.1] : [0.37, 0.295, 0.235, 0.185, 0.14, 0.1].slice(-n);
+    const leans = Array.from({ length: n }, (_, idx) => (n <= 1 ? 0.14 : lerp(0.37, 0.1, idx / (n - 1))));
     const zb = new Array(n);
     const backInner = -C.d / 2 + sl;
+    const frontLimit = C.d / 2 - sl - 0.02;
     zb[n - 1] = backInner + S * 2 * Math.sin(leans[n - 1]) + 0.016;
-    for (let i = n - 2; i >= 0; i--) zb[i] = zb[i + 1] + S * 2 * (Math.sin(leans[i]) - Math.sin(leans[i + 1])) + 0.05;
+    const maxSpan = Math.max(0.12, frontLimit - zb[n - 1]);
+    const rawStep = n > 1 ? Math.min(0.05, (maxSpan - S * 2 * (Math.sin(leans[0]) - Math.sin(leans[n - 1]))) / (n - 1)) : 0;
+    const step = Math.max(0.018, rawStep);
+    for (let i = n - 2; i >= 0; i--) zb[i] = zb[i + 1] + S * 2 * (Math.sin(leans[i]) - Math.sin(leans[i + 1])) + step;
     const sway = [0.0, 0.026, -0.022, 0.03, -0.018, 0.02];
     byGroup(key).forEach((p, i) => {
       const lean = leans[i];

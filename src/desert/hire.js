@@ -47,14 +47,19 @@ let raf = 0;
 let activeIdx = 0;
 let playing = true;
 let onCloseCb = null;
+let ac = null;
 
 export function primeFilm() {
   // No external video preload needed; procedural broadcast starts instantly.
 }
 
 export function openBroadcast(el, opts = {}) {
-  if (!el) return;
+  if (!el) return null;
+  if (ac) { ac.abort(); ac = null; }
+  ac = new AbortController();
+  const sig = ac.signal;
   onCloseCb = opts.onClose || null;
+  const ui = opts.ui || null;
   activeIdx = 0;
   playing = true;
 
@@ -183,14 +188,23 @@ export function openBroadcast(el, opts = {}) {
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(drawFrame);
 
-  function close() {
+  let closed = false;
+  function cleanup(fromUi = false) {
+    if (closed) return;
+    closed = true;
     cancelAnimationFrame(raf);
-    el.classList.remove('open');
-    document.removeEventListener('keydown', onKey);
-    setTimeout(() => {
-      el.hidden = true;
-      el.innerHTML = '';
-    }, 240);
+    if (ac) { ac.abort(); ac = null; }
+    if (!fromUi && ui && ui.current === 'hire') {
+      ui.close();
+    } else {
+      el.classList.remove('open');
+      setTimeout(() => {
+        if (closed) {
+          el.hidden = true;
+          el.innerHTML = '';
+        }
+      }, 240);
+    }
     if (onCloseCb) {
       const cb = onCloseCb;
       onCloseCb = null;
@@ -199,7 +213,7 @@ export function openBroadcast(el, opts = {}) {
   }
 
   function onKey(e) {
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape') { e.preventDefault(); cleanup(false); }
     else if (e.key === 'ArrowRight') {
       activeIdx = (activeIdx + 1) % CHANNELS.length;
       syncButtons();
@@ -211,10 +225,10 @@ export function openBroadcast(el, opts = {}) {
     }
   }
 
-  document.addEventListener('keydown', onKey);
+  document.addEventListener('keydown', onKey, { signal: sig });
   el.addEventListener('click', (e) => {
     if (e.target === el || e.target.closest('[data-tv-close]')) {
-      close();
+      cleanup(false);
       return;
     }
     const chBtn = e.target.closest('[data-tv-ch]');
@@ -228,5 +242,10 @@ export function openBroadcast(el, opts = {}) {
       playing = !playing;
       syncButtons();
     }
-  });
+  }, { signal: sig });
+
+  return {
+    covering: true,
+    close: () => cleanup(true),
+  };
 }

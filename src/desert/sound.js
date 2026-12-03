@@ -1,8 +1,6 @@
 // Procedural Web Audio API sound engine for the 3D White Desert.
 // Zero external audio files, zero 404s, autoplay-safe, and visibility-aware.
 
-const STORAGE_KEY = 'desert:sound';
-
 function createNoiseBuffer(ctx, seconds = 4, pink = true) {
   const len = Math.floor(ctx.sampleRate * seconds);
   const buf = ctx.createBuffer(1, len, ctx.sampleRate);
@@ -112,7 +110,6 @@ export function createSound() {
 
   async function setEnabled(next) {
     enabled = !!next;
-    try { localStorage.setItem(STORAGE_KEY, enabled ? '1' : '0'); } catch (e) { /* private mode */ }
     if (enabled) {
       if (!ensureContext()) {
         enabled = false;

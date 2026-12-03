@@ -200,6 +200,7 @@ export function createTableSet({ photos, layout, baseHeight, fonts = {}, logo = 
   const blockers = [
     { x: -1.07, z: -0.06, rot: 0.14, hx: 0.315, hz: 0.19 }, // the card file
     { x: -0.12, z: -0.2, rot: 0.06, hx: 0.225, hz: 0.12 }, // the album on its stand
+    { x: 0.44, z: 0.22, rot: -0.16, hx: 0.11, hz: 0.08 }, // the envelope
     { x: 1.06, z: -0.22, rot: -0.12, hx: 0.4, hz: 0.085 }, // the key rail
   ];
 

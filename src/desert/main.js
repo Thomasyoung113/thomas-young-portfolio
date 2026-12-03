@@ -40,7 +40,15 @@ document.addEventListener('keydown', (e) => {
   sound.toggle();
 });
 
-const ui = createUI({ onOverlayChange: (id) => { state.overlay = id; } });
+const ui = createUI({
+  onOverlayChange: (id) => {
+    const prev = state.overlay;
+    state.overlay = id;
+    if (prev === 'hire' && id !== 'hire' && broadcast) {
+      broadcast.close();
+    }
+  },
+});
 const turn = createTurnPrompt();
 const state = { overlay: null, ready: false, navigating: false, atDoor: false };
 const body = document.body;
@@ -393,7 +401,7 @@ function updateCamera(dt) {
     if (D.target) camera.rotateOnAxis(Y_AXIS, THREE.MathUtils.degToRad(-rig.look.x * 3 * D.t));
   }
   // the flight is the door: at its end you go straight in (the pavilion's files were fetched as you flew)
-  if (D.target && D.t >= 1 && !D.arrived) { D.arrived = true; enterPavilion(); }
+  if (D.target && D.t >= 1 && !D.arrived) { D.arrived = true; showDoor(true); }
   if (!D.target && D.arrived) { D.arrived = false; }
   camera.updateMatrixWorld();
 }
@@ -908,6 +916,7 @@ function busy() {
 
 // the display's refresh, measured: on a 120 Hz screen (ProMotion, gaming monitors) the set is drawn at 60
 let lastCall = performance.now(), callDt = 1 / 60;
+let prevDragX = 0, prevDragY = 0, wasDragging = false;
 function tick() {
   frameN++;
   const callNow = performance.now();
@@ -930,7 +939,15 @@ function tick() {
   world.tv.update(dt, st.hoverId === 'tv');
   world.flag.update(dt, st.hoverId === 'flag');
   sound.setWind(0.35 + 0.35 * Math.sin(now * 0.42) + 0.25 * Math.sin(now * 1.15));
-  sound.setDrag(pointer.dragging ? Math.min(1, Math.hypot(pointer.dx, pointer.dy) / 14) : 0);
+  if (pointer.dragging) {
+    const speed = wasDragging ? Math.hypot(pointer.x - prevDragX, pointer.y - prevDragY) / Math.max(dt * 1200, 1) : 0;
+    sound.setDrag(Math.min(1, speed));
+    prevDragX = pointer.x; prevDragY = pointer.y;
+    wasDragging = true;
+  } else if (wasDragging) {
+    sound.setDrag(0);
+    wasDragging = false;
+  }
   world.flora.update(dt);
   world.pavilion.update(dt, st.hoverId === 'pavilion' || state.atDoor);
   world.keys.update(dt, st.hover && st.hover.key ? st.hover.key.kind : null, st.pressed);
@@ -974,6 +991,7 @@ function updateOverlays() {
     plistAt.set(-0.18, 0.02, 0.58).applyMatrix4(c.matrixWorld);
     const sp = toScreen(plistAt);
     const show = state.ready && !state.overlay && !anyOpen() && rig.door.t === 0 && !rig.focus.target && !sp.behind
+      && Number.isFinite(sp.x) && Number.isFinite(sp.y)
       && !world.stage.active && rig.stageCam.t === 0 && !world.album.busy;
     plistEl.classList.toggle('on', show);
     if (show) plistEl.style.transform = `translate3d(${Math.round(clamp(sp.x, 90, view.w - 90))}px, ${Math.round(clamp(sp.y, 80, view.h - 40))}px, 0) translate(-50%, -50%)`;
