@@ -281,7 +281,7 @@ export function createTableSet({ photos, layout, baseHeight, fonts = {}, logo = 
     body.position.y = ET / 2;
     body.castShadow = true; body.receiveShadow = true;
     seat.add(body);
-    rest(envelope, 0.3, 0.2, -0.16);
+    rest(envelope, 0.44, 0.22, -0.16);
     root.add(envelope);
     const lift = new Spring(0, 160, 18);
     // at rest it is propped up a little; under the pointer it rises and tips further toward the visitor
