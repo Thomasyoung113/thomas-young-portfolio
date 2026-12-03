@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Thomas Young | Web3, Quant Systems &amp; Full-Stack Engineer</title>
+  <meta name="description" content="Ubong 'Thomas' Young: Web3 developer, prediction-market trading systems builder, and full-stack AI engineer based in Uyo, Nigeria.">
+  <meta name="theme-color" content="#dfeaf3">
+  <link rel="canonical" href="https://thomas-young-portfolio.vercel.app/">
+  <meta property="og:title" content="Thomas Young | Portfolio">
+  <meta property="og:description" content="A white desert, three crates of shipped systems, and a TV that explains why you should hire me.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thomas-young-portfolio.vercel.app/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@thomas_young113">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@300..800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ubong Sunday Thomas",
+      "alternateName": "Thomas Young",
+      "url": "https://thomas-young-portfolio.vercel.app/",
+      "email": "mailto:ubongthomas113@gmail.com",
+      "jobTitle": "Web3, Quantitative Systems & Full-Stack Engineer",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Uyo",
+        "addressRegion": "Akwa Ibom State",
+        "addressCountry": "NG"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Uyo"
+      },
+      "sameAs": [
+        "https://github.com/Thomasyoung113",
+        "https://x.com/thomas_young113",
+        "https://t.me/thomas_young"
+      ]
+    }
+  </script>
+</head>
+<body class="is-loading">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="fx" aria-hidden="true"></div>
+
+  <!-- HUD -->
+  <header class="hud" id="hud">
+    <a class="brand" href="#" data-action="home" aria-label="Thomas Young home">
+      <span class="brand-name">Thomas Young</span>
+      <span class="brand-role">UYO · NG</span>
+    </a>
+    <nav class="hud-nav" aria-label="Primary">
+      <button type="button" data-action="work">Projects</button>
+      <button type="button" class="is-solid" data-action="about">Me</button>
+    </nav>
+  </header>
+
+  <a id="caption" href="#" aria-hidden="true" tabindex="-1"></a>
+  <div id="cardui" aria-hidden="true"></div>
+  <div class="hints" id="hints" aria-hidden="true"></div>
+  <button type="button" id="fan-close"><span>Projects</span><i aria-hidden="true">✕</i></button>
+  <button type="button" id="plist" data-action="work"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Project list</button>
+
+  <!-- Photo album, open -->
+  <div class="album-ui" id="album-ui" hidden>
+    <button type="button" class="album-close" data-album="close"><span>Dossier</span><i aria-hidden="true">✕</i></button>
+    <p class="album-label" aria-live="polite"></p>
+    <div class="album-bar">
+      <button type="button" class="album-nav" data-album="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+      <p class="album-count" aria-live="polite"><b>01</b><i>/</i><span>05</span></p>
+      <button type="button" class="album-nav" data-album="next" aria-label="Next slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+    </div>
+    <p class="album-hint"><span class="k">Drag, or use ← →</span><span class="t">Swipe to turn</span></p>
+  </div>
+
+  <div class="intro-title" id="intro-title" aria-hidden="true">
+    <p class="intro-welcome">Welcome to</p>
+    <h1>Thomas Young’s World</h1>
+  </div>
+  <button type="button" class="skip" id="skip">Skip intro</button>
+
+  <!-- At the pavilion door -->
+  <section class="door" id="door" hidden>
+    <button type="button" class="door-back" data-door="back"><span aria-hidden="true">←</span> Back to the desert</button>
+    <div class="door-card">
+      <p class="eyebrow">Systems &amp; Stack</p>
+      <h2>Architecture &amp; Background.</h2>
+      <p>Inspect the full engineering stack behind the trading bots, multi-chain Web3 tools, and full-stack products.</p>
+      <button type="button" class="door-enter" data-door="enter">Enter <kbd>⏎</kbd></button>
+    </div>
+  </section>
+
+  <!-- About Me Modal -->
+  <section class="modal me-modal" id="about" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+    <div class="sheet-scrim" data-close></div>
+    <div class="modal-card me-card" tabindex="-1">
+      <div class="me-bar"><button type="button" class="me-back" data-close><span aria-hidden="true">←</span> Back to the desert</button></div>
+      <h2 class="sr-only" id="about-title">About Thomas Young</h2>
+      <div class="bento">
+        <figure class="b-card b-photo">
+          <img id="about-portrait" alt="Thomas Young portfolio monogram">
+          <figcaption><b>Thomas Young</b><span>Web3 &amp; Quant Engineer</span></figcaption>
+        </figure>
+        <div class="b-card b-bio">
+          <h3>Hi, I’m Thomas</h3>
+          <p>Ubong Sunday Thomas, building autonomous prediction-market trading engines, Web3 protocols, and full-stack AI applications from Uyo, Nigeria. I move fast from idea to live production deployments across Cloudflare Workers, Vercel, EVM, and Solana.</p>
+        </div>
+        <div class="b-card b-degree">
+          <div class="b-big">B.Sc.</div>
+          <div class="b-deg">University of Uyo<br>Akwa Ibom State</div>
+          <div class="b-school">Graduated 2023</div>
+          <div class="b-muted">Uyo, Nigeria (WAT)</div>
+          <div class="b-muted">ICT &amp; Systems Ops</div>
+        </div>
+        <div class="b-card b-process">
+          <span class="b-pill">Engineering Focus</span>
+          <p>Combining quantitative modeling, smart contract infrastructure, and clean product interfaces to ship reliable software.</p>
+        </div>
+        <div class="b-card b-ind">
+          <span class="b-pill">Domains</span>
+          <div class="b-chips"><span>Prediction Markets</span><span>DeFi</span><span>Solana &amp; EVM</span><span>AI Agents</span><span>Sports Analytics</span><span>Full-Stack</span></div>
+        </div>
+        <div class="b-card b-do">
+          <span class="b-pill">Core Stack</span>
+          <div class="b-chips"><span>TypeScript</span><span>Python</span><span>Rust</span><span>Solidity</span><span>React / Next.js</span><span>Cloudflare Workers</span></div>
+        </div>
+        <div class="b-card b-cta">
+          <span class="b-pill">Get in touch</span>
+          <p>Open to Web3, quantitative systems, and full-stack engineering roles or contract builds.</p>
+          <div class="b-actions">
+            <button type="button" class="b-solid" data-contact>Get in Touch</button>
+          </div>
+        </div>
+      </div>
+      <div class="me-contact" id="me-contact" hidden>
+        <div class="me-contact-card">
+          <button type="button" class="me-contact-x" data-contact-close aria-label="Close">✕</button>
+          <p class="b-kicker">Get in Touch</p>
+          <h3>Let’s build.</h3>
+          <div class="me-row"><div><small>Email</small><a href="mailto:ubongthomas113@gmail.com">ubongthomas113@gmail.com</a></div><button type="button" class="copy" data-copy="ubongthomas113@gmail.com">Copy</button></div>
+          <div class="me-row"><div><small>Phone</small><a href="tel:+2348123916673">+234 812 391 6673</a></div></div>
+          <div class="me-row"><div><small>GitHub</small><a href="https://github.com/Thomasyoung113" target="_blank" rel="noopener">@Thomasyoung113 ↗</a></div></div>
+          <div class="me-row"><div><small>X (Twitter)</small><a href="https://x.com/thomas_young113" target="_blank" rel="noopener">@thomas_young113 ↗</a></div></div>
+          <div class="me-row"><div><small>Telegram</small><a href="https://t.me/thomas_young" target="_blank" rel="noopener">@thomas_young ↗</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Detail Modal -->
+  <section class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+    <div class="sheet-scrim" data-close></div>
+    <div class="modal-card pm-card" tabindex="-1">
+      <button type="button" class="close" data-close aria-label="Close"><span aria-hidden="true">✕</span></button>
+      <div class="pm-cover-wrap"><img id="pm-cover" alt=""></div>
+      <div>
+        <p class="pm-kicker" id="pm-kicker"></p>
+        <h2 class="pm-title" id="pm-title"></h2>
+      </div>
+      <p class="pm-desc" id="pm-desc"></p>
+      <div class="pm-tags" id="pm-tags"></div>
+      <div class="pm-actions" id="pm-actions"></div>
+    </div>
+  </section>
+
+  <!-- Pavilion Systems & Experience Modal -->
+  <section class="modal" id="pavilion-modal" role="dialog" aria-modal="true" aria-labelledby="pav-title" hidden>
+    <div class="sheet-scrim" data-close></div>
+    <div class="modal-card pm-card" tabindex="-1">
+      <button type="button" class="close" data-close aria-label="Close"><span aria-hidden="true">✕</span></button>
+      <div>
+        <p class="pm-kicker">Systems &amp; Background</p>
+        <h2 class="pm-title" id="pav-title">Engineering Stack &amp; Experience</h2>
+      </div>
+      <ul class="sys-list">
+        <li class="sys-item">
+          <small>01 / QUANTITATIVE &amp; PREDICTION MARKETS</small>
+          <b>Execution Bots, Market Making &amp; Statistical Models</b>
+          <p>Cloudflare Durable Objects 24/7 bots (PMGuard), PolyGun Momentum Terminal, Convallax EIP-712 RFQ market maker, and daily self-grading Elo sports models (Court Line, Pitch Read).</p>
+        </li>
+        <li class="sys-item">
+          <small>02 / WEB3 &amp; MULTI-CHAIN INFRASTRUCTURE</small>
+          <b>Solana, EVM &amp; Bitcoin Ordinals</b>
+          <p>Solana token pattern scanners, DexScreener + RugCheck Telegram alert engines, MultiDeploy cross-chain Solidity orchestrator (Base, Arc, Tempo), and Arch Network Rust floor-price oracle.</p>
+        </li>
+        <li class="sys-item">
+          <small>03 / FULL-STACK &amp; AI AUTOMATION</small>
+          <b>Production Web Apps &amp; Autonomous Agents</b>
+          <p>Reelmark pairwise Elo film discovery, QUIZORA, Technocore Contribution Dashboard, Football Goal Alerts, and autonomous Telegram/MTProto and X content pipelines.</p>
+        </li>
+        <li class="sys-item">
+          <small>04 / EXPERIENCE &amp; EDUCATION</small>
+          <b>B.Sc. University of Uyo (2023) &amp; ICT Systems Operations</b>
+          <p>ICT Support &amp; Digital Media Assistant (2024 to Present), Computer Systems &amp; Lab Support Technician (2023 to 2024), Site Operations &amp; Records Assistant (2021 to 2023).</p>
+        </li>
+      </ul>
+      <div class="pm-actions">
+        <a class="b-solid" href="https://github.com/Thomasyoung113" target="_blank" rel="noopener">Explore GitHub ↗</a>
+        <a class="b-ghost" href="mailto:ubongthomas113@gmail.com">Email Thomas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Letter modal -->
+  <section class="modal letter-modal" id="letter" role="dialog" aria-modal="true" aria-labelledby="letter-title" hidden>
+    <div class="sheet-scrim" data-close></div>
+    <div class="modal-card letter-card" tabindex="-1">
+      <button type="button" class="close" data-close aria-label="Close"><span aria-hidden="true">✕</span></button>
+      <h2 id="letter-title">Leave me a message</h2>
+      <form class="letter-form" id="letter-form" novalidate>
+        <textarea name="message" rows="6" maxlength="4000" placeholder="Hi Thomas," required aria-label="Your message"></textarea>
+        <input name="from" type="email" maxlength="200" placeholder="Your email, if you would like a reply" aria-label="Your email (optional)">
+        <div class="letter-send">
+          <button type="submit" class="btn is-solid">Send</button>
+          <p class="letter-status" aria-live="polite"></p>
+          <a class="letter-mail" href="mailto:ubongthomas113@gmail.com">ubongthomas113@gmail.com</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <section class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Dossier slide" hidden>
+    <div class="sheet-scrim" data-close></div>
+    <figure class="modal-card lightbox-card" tabindex="-1" data-close>
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+  </section>
+
+  <!-- Work (list view) -->
+  <section class="modal work-modal" id="work" role="dialog" aria-modal="true" aria-labelledby="work-title" hidden>
+    <div class="sheet-scrim" data-close></div>
+    <div class="modal-card work-card" tabindex="-1">
+      <button type="button" class="close" data-close aria-label="Close"><span aria-hidden="true">✕</span></button>
+      <header class="wk-top">
+        <h2 id="work-title">Index<sup id="work-count" aria-hidden="true"></sup></h2>
+        <label class="wk-search">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg>
+          <input id="work-q" type="search" placeholder="Search projects, tags, stack" autocomplete="off" spellcheck="false" aria-label="Search projects">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+      </header>
+      <div class="wk-facets" id="work-filter"></div>
+      <div class="wk-bar">
+        <p class="wk-status" id="work-status" aria-live="polite"></p>
+        <div class="wk-sort" role="group" aria-label="Sort" id="work-sort">
+          <button type="button" data-sort="featured" aria-pressed="true">Featured</button>
+          <button type="button" data-sort="new" aria-pressed="false">Newest</button>
+          <button type="button" data-sort="az" aria-pressed="false">A–Z</button>
+        </div>
+      </div>
+      <ol class="wk-list" id="work-list"></ol>
+      <div class="wk-empty" id="work-empty" hidden><p>Nothing matches.</p><button type="button" data-wk-clear>Clear filters</button></div>
+    </div>
+  </section>
+
+  <!-- Why hire me (the TV broadcast) -->
+  <section class="broadcast" id="hire" role="dialog" aria-modal="true" aria-label="Thomas·Vision Broadcast" hidden></section>
+
+  <!-- Loader / transitions -->
+  <div class="loader" id="loader" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-glyph"><span class="tag" aria-hidden="true"><span class="tag-coin"><i class="tag-gold"></i><i></i><i></i><i></i><i></i><i></i><i class="tag-silver"></i></span></span></div>
+      <p class="loader-name">Thomas Young</p>
+      <div class="loader-bar"><i id="loader-fill"></i></div>
+      <p class="loader-msg" id="loader-msg">Sweeping the sand…</p>
+    </div>
+  </div>
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <main style="max-width: 720px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif;">
+      <h1>Thomas Young (Ubong Sunday Thomas)</h1>
+      <p>Web3, Quantitative Systems, and Full-Stack Engineer based in Uyo, Nigeria.</p>
+      <p>Shipped work: PolyGun Momentum Terminal, Polymarket PMGuard Engine, Convallax AMM Bot, Court Line NBA Predictor, Pitch Read, Solana Memecoin Pattern, Gem Alert Bot, MultiDeploy, Arch Oracle, Reelmark, QUIZORA, Technocore Dashboard, Football Goal Alerts.</p>
+      <p>Contact: <a href="mailto:ubongthomas113@gmail.com">ubongthomas113@gmail.com</a> | <a href="https://github.com/Thomasyoung113">GitHub</a> | <a href="https://x.com/thomas_young113">X</a> | <a href="https://t.me/thomas_young">Telegram</a></p>
+    </main>
+  </noscript>
+
+  <script type="module" src="/src/desert/main.js"></script>
+</body>
+</html>
