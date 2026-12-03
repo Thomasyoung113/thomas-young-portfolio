@@ -91,6 +91,7 @@ export function openBroadcast(el, opts = {}) {
   const toggleBtn = el.querySelector('[data-tv-toggle]');
   const chBtns = [...el.querySelectorAll('[data-tv-ch]')];
 
+  const onChannelSwitch = opts.onChannelSwitch || null;
   function syncButtons() {
     chBtns.forEach((b, i) => b.classList.toggle('is-active', i === activeIdx));
     if (chLabel) chLabel.textContent = `${CHANNELS[activeIdx].code} · ${playing ? 'LIVE' : 'PAUSED'}`;
@@ -202,9 +203,11 @@ export function openBroadcast(el, opts = {}) {
     else if (e.key === 'ArrowRight') {
       activeIdx = (activeIdx + 1) % CHANNELS.length;
       syncButtons();
+      if (onChannelSwitch) onChannelSwitch();
     } else if (e.key === 'ArrowLeft') {
       activeIdx = (activeIdx + CHANNELS.length - 1) % CHANNELS.length;
       syncButtons();
+      if (onChannelSwitch) onChannelSwitch();
     }
   }
 
@@ -218,6 +221,7 @@ export function openBroadcast(el, opts = {}) {
     if (chBtn) {
       activeIdx = Number(chBtn.dataset.tvCh) || 0;
       syncButtons();
+      if (onChannelSwitch) onChannelSwitch();
       return;
     }
     if (e.target.closest('[data-tv-toggle]')) {

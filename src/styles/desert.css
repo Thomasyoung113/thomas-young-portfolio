@@ -1185,3 +1185,21 @@ body.is-pointer.is-grab #gl { cursor: grab; }
 .tv-link:hover {
   text-decoration: underline;
 }
+
+
+/* ── HUD Sound Toggle ── */
+.sound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.sound-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(28, 25, 23, 0.28);
+  transition: background-color 180ms ease;
+}
+.sound-btn[aria-pressed="true"] .sound-dot {
+  background: #c4532f;
+}

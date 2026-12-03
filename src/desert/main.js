@@ -20,7 +20,25 @@ import { createUI } from './ui.js';
 import { PROJECTS, LINKS, GROUPS, GROUP_KEYS, STAGES, ALBUM } from './data.js';
 import { generateAllProjectArt, generatePortrait, generateAlbumSlides } from './art.js';
 import { openBroadcast as openTV, primeFilm } from './hire.js';
+import { createSound } from './sound.js';
 import { clamp, lerp, damp, smoothstep, easeInOutCubic, easeInOutSine, isTouch, prefersReducedMotion } from './util.js';
+
+const sound = createSound();
+const soundBtn = document.getElementById('sound-toggle');
+if (soundBtn) {
+  const lbl = soundBtn.querySelector('.sound-label');
+  sound.onChange((on) => {
+    soundBtn.setAttribute('aria-pressed', String(on));
+    if (lbl) lbl.textContent = on ? 'Sound on' : 'Sound';
+  });
+  soundBtn.addEventListener('click', () => { sound.toggle(); });
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() !== 'm' || e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  sound.toggle();
+});
 
 const ui = createUI({ onOverlayChange: (id) => { state.overlay = id; } });
 const turn = createTurnPrompt();
@@ -638,12 +656,15 @@ function openCrate(key) {
   C.setStage(null);
   for (const k of GROUP_KEYS) if (k !== key) C.setOpen(k, false);
   C.setOpen(key, true);
+  sound.playCrate(true);
 }
 function closeAll() {
   if (!world) return;
   const C = world.crates;
+  const wasOpen = GROUP_KEYS.some((k) => C.crates[k] && C.crates[k].openTarget);
   C.setStage(null);
   for (const k of GROUP_KEYS) C.setOpen(k, false);
+  if (wasOpen) sound.playCrate(false);
 }
 
 function interact() {
@@ -658,6 +679,8 @@ function interact() {
   if (h && h.album) world.album.preload();
   C.setHover(h && h.crate ? h.crate.key : null);
   const d = h && h.disc ? h.disc : null;
+  if (d && d !== st.lastDisc) { sound.playSleeve(); }
+  st.lastDisc = d;
   for (const disc of C.discs) disc.hover.target = disc === d && disc !== C.staged ? 1 : 0;
   body.classList.toggle('is-pointer', !!h && !locked);
   // the name block and the plaque only slide: a hand that grabs, not one that clicks
@@ -696,19 +719,19 @@ function activate(h) {
   if (h.id === 'tv') return openBroadcast();
   if (h.id === 'pavilion') return flyToPavilion();
   if (h.id === 'flag') return flyToPavilion();
-  // a role card opens who I am: the About sheet (the résumé)
-  if (h.role) return ui.open('about');
+  if (h.role) { sound.playPaper(); return ui.open('about'); }
   // the photo album comes forward, opens, and lays its prints out across the view
-  if (h.album) { closeAll(); return world.album.open(); }
+  if (h.album) { closeAll(); sound.playPaper(); return world.album.open(); }
   // a photograph: just the photograph, larger
-  if (h.photo) return ui.lightbox(h.photo, h.caption);
+  if (h.photo) { sound.playPaper(); return ui.lightbox(h.photo, h.caption); }
   // only the card file — the sheet and its box — opens the About dashboard
-  if (h.id === 'intro' || h.id === 'card-file') return ui.open('about');
+  if (h.id === 'intro' || h.id === 'card-file') { sound.playPaper(); return ui.open('about'); }
   // the envelope: a letter to write to me, sent to my inbox (assets/js/letter.js)
-  if (h.id === 'envelope') return ui.open('letter');
+  if (h.id === 'envelope') { sound.playPaper(); return ui.open('letter'); }
   if (h.key) {
     const kind = h.key.kind;
     st.pressed = kind;
+    sound.playKey();
     setTimeout(() => { if (st.pressed === kind) st.pressed = null; }, 180);
     if (!LINKS[kind]) ui.toast('Link coming soon');
     else window.open(LINKS[kind], '_blank', 'noopener');
@@ -785,11 +808,13 @@ function openBroadcast() {
   closeAll();
   // the film's <video> is made inside the click, so it may play with sound once the camera arrives;
   // it also starts loading during the flight
+  sound.playTvPower();
   const video = primeFilm();
   rig.focus.target = 1;
   rig.focus.onArrive = () => {
     broadcast = openTV(document.getElementById('hire'), {
       onClose: () => { rig.focus.target = 0; broadcast = null; },
+      onChannelSwitch: () => sound.playTvStatic(),
       ui,
       video,
     });
@@ -904,6 +929,8 @@ function tick() {
   world.table.update(dt);
   world.tv.update(dt, st.hoverId === 'tv');
   world.flag.update(dt, st.hoverId === 'flag');
+  sound.setWind(0.35 + 0.35 * Math.sin(now * 0.42) + 0.25 * Math.sin(now * 1.15));
+  sound.setDrag(pointer.dragging ? Math.min(1, Math.hypot(pointer.dx, pointer.dy) / 14) : 0);
   world.flora.update(dt);
   world.pavilion.update(dt, st.hoverId === 'pavilion' || state.atDoor);
   world.keys.update(dt, st.hover && st.hover.key ? st.hover.key.kind : null, st.pressed);
