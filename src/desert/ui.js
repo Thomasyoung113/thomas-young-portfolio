@@ -176,7 +176,7 @@ export function createUI({ onOverlayChange, order } = {}) {
 
   list.innerHTML = featured.map((p) => `
     <li class="wk-row" data-slug="${p.slug}">
-      <img class="wk-thumb" data-thumb="${p.slug}" alt="" loading="lazy">
+      <img class="wk-thumb" data-thumb="${p.slug}" alt="" width="480" height="300" loading="lazy">
       <div class="wk-main">
         <a class="work-item" href="${p.href}" data-slug="${p.slug}"><span class="wk-title">${esc(p.title)}</span></a>
         <span class="wk-kicker">${esc(p.kicker || '')}</span>

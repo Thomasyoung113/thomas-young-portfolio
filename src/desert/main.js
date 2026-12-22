@@ -1087,7 +1087,7 @@ const nextFrame = () => new Promise((r) => { let done = false; const f = () => {
     setTimeout(() => ui.loader.done(), 120);
   } catch (err) {
     console.error(err);
-    fallback('Something went wrong loading the 3D view.');
+    fallback('Could not initialize the 3D view in this browser. Showing the 2D portfolio instead.');
   }
 })();
 
